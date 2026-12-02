@@ -1,6 +1,5 @@
 {
   "year": "2026年度",
-  "lead": "頼れる先生を紹介します！",
   "name": "山田 花子",
   "photo": "photos/yamada.jpg",
   "birthday": "4/1",
@@ -9,9 +8,8 @@
   "hobby": "カフェめぐり",
   "foods": ["オムライス", "いちご", "チョコ"],
   "message": "一緒に楽しみながらがんばろう",
-  "subjects": "数学・理科",
-  "brain_rule_label": "おすすめ脳科学１４か条",
+  "subjects": ["数学", "理科"],
   "brain_rule": "やり始めるからやる気になる",
   "episode": "ここに学習エピソードを書きます（目安：120字以内）。",
-  "footer": "講師紹介カード | 2026 Spring"
+  "footer": "講師紹介カード"
 }

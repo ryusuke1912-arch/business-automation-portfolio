@@ -4,184 +4,228 @@
 <meta charset="utf-8">
 <title>講師紹介カード</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --pink: #ee6a8f; --pink-deep: #d6336c; --pink-soft: #ffd3df;
-    --text: #444; --sub: #777;
+    --navy: #13233f; --navy2: #1f3b66;
+    --accent: #f2b33d;          /* ゴールド */
+    --accent-soft: #fdf1d6;
+    --sakura: #ff8fa8;
+    --text: #1d2433; --sub: #6b7385; --line: #e3e7ef;
   }
   html, body { width: 210mm; height: 297mm; }
   body {
-    font-family: "Zen Maru Gothic", "IPAGothic", "WenQuanYi Zen Hei", sans-serif;
-    color: var(--text);
+    font-family: "Zen Kaku Gothic New", "IPAGothic", sans-serif;
+    color: var(--text); background: #fff;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    background: #fff;
   }
-  .page {
-    width: 210mm; height: 297mm; overflow: hidden;
-    padding: 10mm 14mm 7mm;
-    background: linear-gradient(135deg, #fff0f3 0%, #f6eaf5 50%, #ebe6fa 100%);
-    display: flex; flex-direction: column;
-  }
+  .en { font-family: "Montserrat", sans-serif; letter-spacing: .18em; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; position: relative;
+          display: flex; flex-direction: column; background: #f6f7fb; }
 
-  /* ---------- header ---------- */
-  header { text-align: center; }
-  .year {
-    display: inline-block; padding: 2.2mm 9mm; border-radius: 99px;
-    background: #d9f3f6; color: #0d7480; font-weight: 900; font-size: 17pt;
-    box-shadow: 0 1mm 2.5mm rgba(0,0,0,.08);
+  /* ================= HERO ================= */
+  .hero {
+    position: relative; height: 158mm; padding: 11mm 12mm 0;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255,143,168,.22) 0 22mm, transparent 22.2mm),
+      radial-gradient(circle at 96% 46%, rgba(242,179,61,.16) 0 13mm, transparent 13.2mm),
+      linear-gradient(150deg, var(--navy) 0%, var(--navy2) 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+    color: #fff;
   }
-  .lead { margin-top: 4mm; font-size: 14pt; color: var(--sub); letter-spacing: .05em; }
-  .name { margin-top: 2mm; font-weight: 900; }
-  .name .n { font-size: 40pt; color: var(--pink); letter-spacing: .08em;
-             text-shadow: 0 .6mm 0 rgba(238,106,143,.18); }
-  .name .s { font-size: 20pt; color: #555; margin-left: 4mm; }
-  .divider { margin: 4mm 6mm 6mm; border-top: 2px dashed var(--pink-soft); }
+  .topline { display: flex; align-items: center; gap: 3mm; font-size: 8.5pt; font-weight: 800; color: var(--accent); }
+  .topline::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.25); }
 
-  /* ---------- main grid ---------- */
-  .main { display: grid; grid-template-columns: 62mm 1fr; gap: 7mm; }
-  .left { display: flex; flex-direction: column; align-items: center; gap: 6mm; }
+  .hero-grid { margin-top: 7mm; display: grid; grid-template-columns: 90mm 1fr; gap: 9mm; }
+
+  .photo-wrap { position: relative; width: 90mm; height: 120mm; }
+  .photo-wrap::before {               /* 後ろのアクセントブロック */
+    content: ""; position: absolute; inset: 5mm -5mm -5mm 5mm;
+    background: var(--accent); border-radius: 4mm;
+  }
   .photo {
-    width: 54mm; height: 54mm; border-radius: 50%; overflow: hidden;
-    border: 2mm solid #fff; box-shadow: 0 1.5mm 4mm rgba(0,0,0,.15);
-    background: #eee;
+    position: relative; width: 100%; height: 100%; border-radius: 4mm; overflow: hidden;
+    border: 1.8mm solid #fff; box-shadow: 0 3mm 8mm rgba(0,0,0,.35); background: #ccd;
   }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 
-  .bubble {
-    position: relative; width: 100%; background: #fff; border-radius: 4mm;
-    border: 1.5px solid #d4f0f4; padding: 4mm 4mm 4.5mm; text-align: center;
+  .intro { padding-top: 2mm; display: flex; flex-direction: column; }
+  .year {
+    align-self: flex-start; font-weight: 900; font-size: 12pt; color: var(--navy);
+    background: var(--accent); padding: 1.4mm 4.5mm; border-radius: 1.5mm;
   }
-  .bubble::before {
-    content: ""; position: absolute; top: -3mm; left: 50%; transform: translateX(-50%);
-    border: 3mm solid transparent; border-top: 0; border-bottom-color: #d4f0f4;
-  }
-  .bubble::after {
-    content: ""; position: absolute; top: -2.3mm; left: 50%; transform: translateX(-50%);
-    border: 2.6mm solid transparent; border-top: 0; border-bottom-color: #fff;
-  }
-  .bubble .msg { margin-top: 2mm; font-size: 12pt; font-weight: 700; line-height: 1.55; }
+  .catch { margin-top: 5mm; font-size: 12pt; font-weight: 700; color: rgba(255,255,255,.85); }
+  .name { margin-top: 2mm; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+  .name .n { font-size: 38pt; letter-spacing: .06em; }
+  .name .s { display: block; font-size: 15pt; font-weight: 700; color: var(--accent); letter-spacing: .3em; margin-top: 1mm; }
 
-  .subject {
-    width: 100%; background: #fff8f8; border-radius: 4mm;
-    border-left: 2mm solid #f99a8a; padding: 4mm; text-align: center;
-    box-shadow: 0 .8mm 2.5mm rgba(0,0,0,.06);
+  .subjects { margin-top: 7mm; }
+  .mini { font-size: 8pt; font-weight: 800; color: rgba(255,255,255,.6); }
+  .chips { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip {
+    font-size: 13pt; font-weight: 900; padding: 1.6mm 4.5mm; border-radius: 99px;
+    border: 1.5px solid rgba(255,255,255,.7); color: #fff;
   }
-  .subject .v { margin-top: 1.5mm; font-size: 18pt; font-weight: 900; color: var(--pink-deep); }
 
-  .right { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-content: start; }
-  .card {
-    background: #fff; border-radius: 3.5mm; padding: 3.8mm 4.5mm 4.2mm;
-    border-left: 1.6mm solid var(--c, #ccc);
-    box-shadow: 0 .8mm 2.5mm rgba(0,0,0,.06);
+  .message {
+    margin-top: 7mm; position: relative; background: #fff; color: var(--navy);
+    border-radius: 3mm; padding: 5mm 5mm 5mm 6mm;
+    box-shadow: 0 2mm 5mm rgba(0,0,0,.25);
   }
-  .card.wide { grid-column: 1 / -1; }
-  .label { font-size: 10pt; color: var(--sub); font-weight: 700; }
-  .label .i { margin-right: 1.2mm; }
-  .val { margin-top: 1.8mm; font-size: 14pt; font-weight: 700; line-height: 1.5; }
-  .val ul { list-style: none; }
-  .val li::before { content: "・"; }
+  .message::before {
+    content: "“"; position: absolute; top: -6mm; left: 3mm; font-family: Georgia, serif;
+    font-size: 40pt; color: var(--sakura); line-height: 1;
+  }
+  .message .mini { color: var(--sub); }
+  .message p { margin-top: 1.5mm; font-size: 14pt; font-weight: 900; line-height: 1.5; }
 
-  /* ---------- brain rule ---------- */
+  /* ================= PROFILE ================= */
+  .body { position: relative; margin-top: -14mm; padding: 0 12mm; flex: 1; display: flex; flex-direction: column; gap: 5mm; }
+  .section-title { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 2.5mm; }
+  .section-title .en { font-size: 9pt; font-weight: 800; color: var(--navy2); }
+  .section-title .ja { font-size: 9pt; font-weight: 700; color: var(--sub); }
+
+  .profile { display: grid; grid-template-columns: 1fr 1fr 58mm; gap: 3.5mm; }
+  .item {
+    background: #fff; border-radius: 3mm; padding: 3.6mm 4.5mm 4mm;
+    box-shadow: 0 .8mm 2.5mm rgba(19,35,63,.08); border-top: 1.2mm solid var(--navy2);
+  }
+  .item .k { font-size: 9pt; font-weight: 700; color: var(--sub); }
+  .item .k .i { margin-right: 1.5mm; }
+  .item .v { margin-top: 1.5mm; font-size: 14pt; font-weight: 900; line-height: 1.4; white-space: pre-line; }
+  .item.big .v { font-family: "Montserrat", sans-serif; font-size: 22pt; font-weight: 800; letter-spacing: .02em; }
+  .item.wide { grid-column: 1 / 3; }
+
+  .foods { grid-column: 3; grid-row: 1 / 3; border-top-color: var(--sakura); display: flex; flex-direction: column; }
+  .foods ol { list-style: none; margin-top: 2.5mm; display: flex; flex-direction: column; gap: 2.6mm; flex: 1; justify-content: center; }
+  .foods li { display: flex; align-items: center; gap: 3mm; font-size: 14pt; font-weight: 900; }
+  .foods .no {
+    flex: none; width: 8mm; height: 8mm; border-radius: 50%; display: grid; place-items: center;
+    font-family: "Montserrat", sans-serif; font-size: 10.5pt; font-weight: 800; color: #fff; background: #b9c0cc;
+  }
+  .foods li:nth-child(1) .no { background: var(--accent); }
+  .foods li:nth-child(2) .no { background: #9aa6b8; }
+  .foods li:nth-child(3) .no { background: #c98a5a; }
+
+  /* ================= BRAIN RULE ================= */
   .rule {
-    margin-top: 7mm; background: #fff; border-radius: 4mm; border: 1.5px solid var(--pink-soft);
-    background-image: radial-gradient(#f1e4ea 0.5px, transparent 0.6px);
-    background-size: 4mm 4mm;
-    padding: 5mm 6mm 6mm; text-align: center;
+    display: grid; grid-template-columns: 38mm 1fr; align-items: stretch;
+    border-radius: 3mm; overflow: hidden; box-shadow: 0 1mm 3mm rgba(19,35,63,.12);
   }
   .rule .tag {
-    display: inline-block; background: var(--pink); color: #fff; font-weight: 700;
-    font-size: 11.5pt; padding: 1.8mm 6mm; border-radius: 99px;
+    background: var(--accent); color: var(--navy); padding: 4mm; display: flex; flex-direction: column; justify-content: center;
   }
-  .rule .q { margin-top: 5mm; font-size: 21pt; font-weight: 900; color: #444; letter-spacing: .04em; }
+  .rule .tag .en { font-size: 7.5pt; font-weight: 800; }
+  .rule .tag b { display: block; margin-top: 1mm; font-size: 12pt; font-weight: 900; line-height: 1.35; }
+  .rule .q {
+    background: var(--navy); color: #fff; padding: 6mm 6mm; font-size: 17pt; font-weight: 900;
+    display: flex; align-items: center; line-height: 1.45;
+  }
 
-  /* ---------- episode ---------- */
+  /* ================= EPISODE ================= */
   .episode {
-    margin-top: 6mm; background: #faf8fd; border: 1.5px solid #e6e0ee; border-radius: 4mm;
-    padding: 5mm 6mm 6mm; flex: 1 0 auto;
+    flex: 1; background: #fff; border-radius: 3mm; padding: 5mm 6mm;
+    box-shadow: 0 .8mm 2.5mm rgba(19,35,63,.08); border-left: 1.5mm solid var(--sakura);
+    display: flex; flex-direction: column;
   }
-  .episode h2 {
-    font-size: 14pt; font-weight: 700; color: var(--pink);
-    padding-bottom: 2.5mm; border-bottom: 1.5px solid #e4e0ea;
-  }
-  .episode p { margin-top: 3.5mm; font-size: 12.5pt; line-height: 1.9; white-space: pre-wrap; }
+  .episode p { font-size: 14pt; font-weight: 700; line-height: 1.8; white-space: pre-wrap; flex: 1; display: flex; align-items: center; }
 
-  footer { margin-top: 4mm; text-align: center; font-size: 9pt; color: #999; }
+  footer {
+    margin-top: 4mm; height: 9mm; background: var(--navy); color: rgba(255,255,255,.75);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12mm; font-size: 8pt;
+  }
+  footer .en { color: var(--accent); font-weight: 800; }
+
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <div class="page">
-  <header>
-    <div class="year">🌸 <span data-k="year"></span> 🌸</div>
-    <p class="lead" data-k="lead"></p>
-    <h1 class="name"><span class="n" data-k="name"></span><span class="s">先生</span></h1>
-  </header>
-  <div class="divider"></div>
 
-  <section class="main">
-    <div class="left">
-      <div class="photo"><img data-k="photo" alt=""></div>
-      <div class="bubble">
-        <div class="label"><span class="i">💬</span>ひとこと</div>
-        <div class="msg">“<span data-k="message"></span>”</div>
-      </div>
-      <div class="subject">
-        <div class="label"><span class="i">📚</span>過去の指導科目</div>
-        <div class="v" data-k="subjects"></div>
-      </div>
-    </div>
+  <section class="hero">
+    <div class="topline en">TEACHER PROFILE</div>
+    <div class="hero-grid">
+      <div class="photo-wrap"><div class="photo"><img data-k="photo" alt=""></div></div>
+      <div class="intro">
+        <span class="year"><span data-k="year"></span>　講師紹介</span>
+        <p class="catch" data-k="catch"></p>
+        <h1 class="name"><span class="n" data-k="name"></span><span class="s">先生</span></h1>
 
-    <div class="right">
-      <div class="card" style="--c:#ffd27a">
-        <div class="label"><span class="i">🎂</span>誕生日</div>
-        <div class="val" data-k="birthday"></div>
-      </div>
-      <div class="card" style="--c:#ffb3c6">
-        <div class="label"><span class="i">📍</span>出身地</div>
-        <div class="val" data-k="hometown"></div>
-      </div>
-      <div class="card wide" style="--c:#a8dba8">
-        <div class="label"><span class="i">⚽</span>中高時代の部活</div>
-        <div class="val" data-k="club"></div>
-      </div>
-      <div class="card wide" style="--c:#7fd8e3">
-        <div class="label"><span class="i">🎯</span>趣味・特技・好きなこと</div>
-        <div class="val" data-k="hobby"></div>
-      </div>
-      <div class="card wide" style="--c:#c7a3e0">
-        <div class="label"><span class="i">🍽️</span>ベスト食べ物</div>
-        <div class="val"><ul data-k="foods"></ul></div>
+        <div class="subjects" data-opt="subjects">
+          <div class="mini en">SUBJECTS ／ 指導科目</div>
+          <div class="chips" data-k="subjects"></div>
+        </div>
+
+        <div class="message" data-opt="message">
+          <div class="mini">ひとこと</div>
+          <p data-k="message"></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="rule">
-    <span class="tag">✨ <span data-k="brain_rule_label"></span></span>
-    <p class="q">「<span data-k="brain_rule"></span>」</p>
-  </section>
+  <div class="body">
+    <div>
+      <div class="profile">
+        <div class="item big"><div class="k"><span class="i">🎂</span>誕生日</div><div class="v" data-k="birthday"></div></div>
+        <div class="item"><div class="k"><span class="i">📍</span>出身地</div><div class="v" data-k="hometown"></div></div>
+        <div class="item foods">
+          <div class="k"><span class="i">🍽️</span>ベスト食べ物</div>
+          <ol data-k="foods"></ol>
+        </div>
+        <div class="item"><div class="k"><span class="i">🏅</span>中高時代の部活</div><div class="v" data-k="club"></div></div>
+        <div class="item"><div class="k"><span class="i">⭐</span>趣味・特技</div><div class="v" data-k="hobby"></div></div>
+      </div>
+    </div>
 
-  <section class="episode">
-    <h2>📝 先生の学習エピソード</h2>
-    <p data-k="episode"></p>
-  </section>
+    <div class="rule">
+      <div class="tag"><span class="en">BRAIN SCIENCE</span><b data-k="brain_rule_label"></b></div>
+      <p class="q">「<span data-k="brain_rule"></span>」</p>
+    </div>
 
-  <footer data-k="footer"></footer>
+    <div class="episode">
+      <div class="section-title"><span class="en">STUDY EPISODE</span><span class="ja">先生の学習エピソード</span></div>
+      <p data-k="episode"></p>
+    </div>
+  </div>
+
+  <footer><span class="en">WELCOME TO NEW SEASON</span><span data-k="footer"></span></footer>
 </div>
 
 <script>
-  // build.js が window.CARD_DATA を注入する。ブラウザで直接開いたときはサンプル表示。
-  const d = window.CARD_DATA || {};
+  const d = Object.assign({
+    catch: '新年度、よろしくお願いします！',
+    brain_rule_label: 'おすすめ\n脳科学14か条',
+    footer: '講師紹介カード'
+  }, window.CARD_DATA || {});
+  const list = v => Array.isArray(v) ? v : String(v || '').split(/[\n、,・]/).map(s => s.trim()).filter(Boolean);
+  const empty = v => v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === '');
+
+  document.querySelectorAll('[data-opt]').forEach(el => { if (empty(d[el.dataset.opt])) el.classList.add('hidden'); });
   document.querySelectorAll('[data-k]').forEach(el => {
-    const v = d[el.dataset.k];
-    if (v == null) return;
+    const k = el.dataset.k, v = d[k];
+    if (empty(v)) return;
     if (el.tagName === 'IMG') el.src = v;
-    else if (el.tagName === 'UL') (Array.isArray(v) ? v : String(v).split(/\n/)).forEach(t => {
-      const li = document.createElement('li'); li.textContent = t; el.appendChild(li);
+    else if (k === 'subjects') list(v).forEach(t => { const s = document.createElement('span'); s.className = 'chip'; s.textContent = t; el.appendChild(s); });
+    else if (k === 'foods') list(v).forEach((t, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="no">${i + 1}</span><span></span>`;
+      li.lastChild.textContent = t; el.appendChild(li);
     });
+    else if (k === 'brain_rule_label') el.innerText = v;
     else el.textContent = v;
   });
+
+  // 名前が長いときは文字サイズを自動で縮める
+  const n = document.querySelector('.name .n'), box = document.querySelector('.intro');
+  // 長い項目は文字を小さく
+  document.querySelectorAll('.item .v').forEach(v => {
+    const len = Math.max(...v.textContent.split('\n').map(t => t.length));
+    if (len > 9) v.style.fontSize = '12pt';
+  });
+  let fs = 38; while (n.scrollWidth > box.clientWidth && fs > 20) n.style.fontSize = (--fs) + 'pt';
 </script>
 </body>
 </html>
