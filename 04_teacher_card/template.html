@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>講師紹介カード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --pink: #ee6a8f; --pink-deep: #d6336c; --pink-soft: #ffd3df;
+    --text: #444; --sub: #777;
+  }
+  html, body { width: 210mm; height: 297mm; }
+  body {
+    font-family: "Zen Maru Gothic", "IPAGothic", "WenQuanYi Zen Hei", sans-serif;
+    color: var(--text);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    background: #fff;
+  }
+  .page {
+    width: 210mm; height: 297mm; overflow: hidden;
+    padding: 10mm 14mm 7mm;
+    background: linear-gradient(135deg, #fff0f3 0%, #f6eaf5 50%, #ebe6fa 100%);
+    display: flex; flex-direction: column;
+  }
+
+  /* ---------- header ---------- */
+  header { text-align: center; }
+  .year {
+    display: inline-block; padding: 2.2mm 9mm; border-radius: 99px;
+    background: #d9f3f6; color: #0d7480; font-weight: 900; font-size: 17pt;
+    box-shadow: 0 1mm 2.5mm rgba(0,0,0,.08);
+  }
+  .lead { margin-top: 4mm; font-size: 14pt; color: var(--sub); letter-spacing: .05em; }
+  .name { margin-top: 2mm; font-weight: 900; }
+  .name .n { font-size: 40pt; color: var(--pink); letter-spacing: .08em;
+             text-shadow: 0 .6mm 0 rgba(238,106,143,.18); }
+  .name .s { font-size: 20pt; color: #555; margin-left: 4mm; }
+  .divider { margin: 4mm 6mm 6mm; border-top: 2px dashed var(--pink-soft); }
+
+  /* ---------- main grid ---------- */
+  .main { display: grid; grid-template-columns: 62mm 1fr; gap: 7mm; }
+  .left { display: flex; flex-direction: column; align-items: center; gap: 6mm; }
+  .photo {
+    width: 54mm; height: 54mm; border-radius: 50%; overflow: hidden;
+    border: 2mm solid #fff; box-shadow: 0 1.5mm 4mm rgba(0,0,0,.15);
+    background: #eee;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .bubble {
+    position: relative; width: 100%; background: #fff; border-radius: 4mm;
+    border: 1.5px solid #d4f0f4; padding: 4mm 4mm 4.5mm; text-align: center;
+  }
+  .bubble::before {
+    content: ""; position: absolute; top: -3mm; left: 50%; transform: translateX(-50%);
+    border: 3mm solid transparent; border-top: 0; border-bottom-color: #d4f0f4;
+  }
+  .bubble::after {
+    content: ""; position: absolute; top: -2.3mm; left: 50%; transform: translateX(-50%);
+    border: 2.6mm solid transparent; border-top: 0; border-bottom-color: #fff;
+  }
+  .bubble .msg { margin-top: 2mm; font-size: 12pt; font-weight: 700; line-height: 1.55; }
+
+  .subject {
+    width: 100%; background: #fff8f8; border-radius: 4mm;
+    border-left: 2mm solid #f99a8a; padding: 4mm; text-align: center;
+    box-shadow: 0 .8mm 2.5mm rgba(0,0,0,.06);
+  }
+  .subject .v { margin-top: 1.5mm; font-size: 18pt; font-weight: 900; color: var(--pink-deep); }
+
+  .right { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-content: start; }
+  .card {
+    background: #fff; border-radius: 3.5mm; padding: 3.8mm 4.5mm 4.2mm;
+    border-left: 1.6mm solid var(--c, #ccc);
+    box-shadow: 0 .8mm 2.5mm rgba(0,0,0,.06);
+  }
+  .card.wide { grid-column: 1 / -1; }
+  .label { font-size: 10pt; color: var(--sub); font-weight: 700; }
+  .label .i { margin-right: 1.2mm; }
+  .val { margin-top: 1.8mm; font-size: 14pt; font-weight: 700; line-height: 1.5; }
+  .val ul { list-style: none; }
+  .val li::before { content: "・"; }
+
+  /* ---------- brain rule ---------- */
+  .rule {
+    margin-top: 7mm; background: #fff; border-radius: 4mm; border: 1.5px solid var(--pink-soft);
+    background-image: radial-gradient(#f1e4ea 0.5px, transparent 0.6px);
+    background-size: 4mm 4mm;
+    padding: 5mm 6mm 6mm; text-align: center;
+  }
+  .rule .tag {
+    display: inline-block; background: var(--pink); color: #fff; font-weight: 700;
+    font-size: 11.5pt; padding: 1.8mm 6mm; border-radius: 99px;
+  }
+  .rule .q { margin-top: 5mm; font-size: 21pt; font-weight: 900; color: #444; letter-spacing: .04em; }
+
+  /* ---------- episode ---------- */
+  .episode {
+    margin-top: 6mm; background: #faf8fd; border: 1.5px solid #e6e0ee; border-radius: 4mm;
+    padding: 5mm 6mm 6mm; flex: 1 0 auto;
+  }
+  .episode h2 {
+    font-size: 14pt; font-weight: 700; color: var(--pink);
+    padding-bottom: 2.5mm; border-bottom: 1.5px solid #e4e0ea;
+  }
+  .episode p { margin-top: 3.5mm; font-size: 12.5pt; line-height: 1.9; white-space: pre-wrap; }
+
+  footer { margin-top: 4mm; text-align: center; font-size: 9pt; color: #999; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="year">🌸 <span data-k="year"></span> 🌸</div>
+    <p class="lead" data-k="lead"></p>
+    <h1 class="name"><span class="n" data-k="name"></span><span class="s">先生</span></h1>
+  </header>
+  <div class="divider"></div>
+
+  <section class="main">
+    <div class="left">
+      <div class="photo"><img data-k="photo" alt=""></div>
+      <div class="bubble">
+        <div class="label"><span class="i">💬</span>ひとこと</div>
+        <div class="msg">“<span data-k="message"></span>”</div>
+      </div>
+      <div class="subject">
+        <div class="label"><span class="i">📚</span>過去の指導科目</div>
+        <div class="v" data-k="subjects"></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card" style="--c:#ffd27a">
+        <div class="label"><span class="i">🎂</span>誕生日</div>
+        <div class="val" data-k="birthday"></div>
+      </div>
+      <div class="card" style="--c:#ffb3c6">
+        <div class="label"><span class="i">📍</span>出身地</div>
+        <div class="val" data-k="hometown"></div>
+      </div>
+      <div class="card wide" style="--c:#a8dba8">
+        <div class="label"><span class="i">⚽</span>中高時代の部活</div>
+        <div class="val" data-k="club"></div>
+      </div>
+      <div class="card wide" style="--c:#7fd8e3">
+        <div class="label"><span class="i">🎯</span>趣味・特技・好きなこと</div>
+        <div class="val" data-k="hobby"></div>
+      </div>
+      <div class="card wide" style="--c:#c7a3e0">
+        <div class="label"><span class="i">🍽️</span>ベスト食べ物</div>
+        <div class="val"><ul data-k="foods"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule">
+    <span class="tag">✨ <span data-k="brain_rule_label"></span></span>
+    <p class="q">「<span data-k="brain_rule"></span>」</p>
+  </section>
+
+  <section class="episode">
+    <h2>📝 先生の学習エピソード</h2>
+    <p data-k="episode"></p>
+  </section>
+
+  <footer data-k="footer"></footer>
+</div>
+
+<script>
+  // build.js が window.CARD_DATA を注入する。ブラウザで直接開いたときはサンプル表示。
+  const d = window.CARD_DATA || {};
+  document.querySelectorAll('[data-k]').forEach(el => {
+    const v = d[el.dataset.k];
+    if (v == null) return;
+    if (el.tagName === 'IMG') el.src = v;
+    else if (el.tagName === 'UL') (Array.isArray(v) ? v : String(v).split(/\n/)).forEach(t => {
+      const li = document.createElement('li'); li.textContent = t; el.appendChild(li);
+    });
+    else el.textContent = v;
+  });
+</script>
+</body>
+</html>
