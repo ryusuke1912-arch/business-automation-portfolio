@@ -22,6 +22,8 @@
 | photo | 写真のパス |
 | birthday / hometown / club / hobby | 誕生日・出身地・部活・趣味 |
 | foods | ベスト食べ物（配列） |
+| foods_plain | true で順位番号の代わりに「●」表示（順位でない一覧用） |
+| brain_rule_en / brain_rule_label | 帯の見出し（例：「MOTTO」「座右の銘\\nモットー」。省略時は脳科学14か条） |
 | foods_label / foods_icon | 食べ物欄の見出しとアイコン（例：「ベストお笑い」「🎤」。省略可） |
 | message | ひとこと（空なら非表示） |
 | subjects | 指導科目（配列。空ならその欄ごと非表示） |

@@ -181,7 +181,7 @@
     </div>
 
     <div class="rule">
-      <div class="tag"><span class="en">BRAIN SCIENCE</span><b data-k="brain_rule_label"></b></div>
+      <div class="tag"><span class="en" data-k="brain_rule_en"></span><b data-k="brain_rule_label"></b></div>
       <p class="q">「<span data-k="brain_rule"></span>」</p>
     </div>
 
@@ -200,7 +200,8 @@
     brain_rule_label: 'おすすめ\n脳科学14か条',
     footer: '講師紹介カード',
     foods_icon: '🍽️',
-    foods_label: 'ベスト食べ物'
+    foods_label: 'ベスト食べ物',
+    brain_rule_en: 'BRAIN SCIENCE'
   }, window.CARD_DATA || {});
   const list = v => Array.isArray(v) ? v : String(v || '').split(/[\n、,・]/).map(s => s.trim()).filter(Boolean);
   const empty = v => v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === '');
@@ -213,7 +214,8 @@
     else if (k === 'subjects') list(v).forEach(t => { const s = document.createElement('span'); s.className = 'chip'; s.textContent = t; el.appendChild(s); });
     else if (k === 'foods') list(v).forEach((t, i) => {
       const li = document.createElement('li');
-      li.innerHTML = `<span class="no">${i + 1}</span><span></span>`;
+      li.innerHTML = `<span class="no">${d.foods_plain ? '●' : i + 1}</span><span></span>`;
+      if (d.foods_plain) li.firstChild.style.cssText = 'background:none;color:var(--sakura);font-size:9pt;width:4mm;';
       li.lastChild.textContent = t; el.appendChild(li);
     });
     else if (k === 'brain_rule_label') el.innerText = v;
