@@ -206,6 +206,10 @@
   const list = v => Array.isArray(v) ? v : String(v || '').split(/[\n、,・]/).map(s => s.trim()).filter(Boolean);
   const empty = v => v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === '');
 
+  if (!d.photo) {
+    const ph = document.querySelector('.photo');
+    ph.innerHTML = '<div style="height:100%;display:grid;place-items:center;color:#7a86a0;font-size:14pt;font-weight:700;background:#e9ecf3">写真準備中</div>';
+  }
   document.querySelectorAll('[data-opt]').forEach(el => { if (empty(d[el.dataset.opt])) el.classList.add('hidden'); });
   document.querySelectorAll('[data-k]').forEach(el => {
     const k = el.dataset.k, v = d[k];
