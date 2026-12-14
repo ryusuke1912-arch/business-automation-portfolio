@@ -172,7 +172,7 @@
         <div class="item big"><div class="k"><span class="i">🎂</span>誕生日</div><div class="v" data-k="birthday"></div></div>
         <div class="item"><div class="k"><span class="i">📍</span>出身地</div><div class="v" data-k="hometown"></div></div>
         <div class="item foods">
-          <div class="k"><span class="i">🍽️</span>ベスト食べ物</div>
+          <div class="k"><span class="i" data-k="foods_icon"></span><span data-k="foods_label"></span></div>
           <ol data-k="foods"></ol>
         </div>
         <div class="item"><div class="k"><span class="i">🏅</span>中高時代の部活</div><div class="v" data-k="club"></div></div>
@@ -198,7 +198,9 @@
   const d = Object.assign({
     catch: '新年度、よろしくお願いします！',
     brain_rule_label: 'おすすめ\n脳科学14か条',
-    footer: '講師紹介カード'
+    footer: '講師紹介カード',
+    foods_icon: '🍽️',
+    foods_label: 'ベスト食べ物'
   }, window.CARD_DATA || {});
   const list = v => Array.isArray(v) ? v : String(v || '').split(/[\n、,・]/).map(s => s.trim()).filter(Boolean);
   const empty = v => v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === '');
