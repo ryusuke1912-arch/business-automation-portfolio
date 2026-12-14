@@ -27,7 +27,7 @@
 
   /* ================= HERO ================= */
   .hero {
-    position: relative; height: 158mm; padding: 11mm 12mm 0;
+    position: relative; height: 158mm; flex: none; padding: 11mm 12mm 0;
     background:
       radial-gradient(circle at 88% 12%, rgba(255,143,168,.22) 0 22mm, transparent 22.2mm),
       radial-gradient(circle at 96% 46%, rgba(242,179,61,.16) 0 13mm, transparent 13.2mm),
@@ -224,7 +224,12 @@
   document.querySelectorAll('.item .v').forEach(v => {
     const len = Math.max(...v.textContent.split('\n').map(t => t.length));
     if (len > 9) v.style.fontSize = '12pt';
+    if (v.textContent.length > 24) v.style.fontSize = '10.5pt';
   });
+  const msg = document.querySelector('.message p');
+  if (msg.textContent.length > 26) msg.style.fontSize = '11.5pt';
+  const ep = document.querySelector('.episode p');
+  if (ep.textContent.length > 70) ep.style.fontSize = '12pt';
   let fs = 38; while (n.scrollWidth > box.clientWidth && fs > 20) n.style.fontSize = (--fs) + 'pt';
 </script>
 </body>
